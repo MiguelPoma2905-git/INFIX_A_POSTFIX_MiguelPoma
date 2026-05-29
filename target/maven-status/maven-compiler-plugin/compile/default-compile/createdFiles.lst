@@ -1,0 +1,5 @@
+com\infixpostfix\model\ExpresionResponse.class
+com\infixpostfix\service\InfixPostfixService.class
+com\infixpostfix\controller\ExpresionController.class
+com\infixpostfix\InfixPostfixApplication.class
+com\infixpostfix\model\ExpresionRequest.class
