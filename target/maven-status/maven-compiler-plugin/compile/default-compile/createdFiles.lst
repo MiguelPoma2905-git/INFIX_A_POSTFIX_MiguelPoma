@@ -1,7 +1,0 @@
-com\infixpostfix\model\ResolverRequest.class
-com\infixpostfix\model\ResolverResponse.class
-com\infixpostfix\service\InfixPostfixService.class
-com\infixpostfix\model\ExpresionResponse.class
-com\infixpostfix\controller\ExpresionController.class
-com\infixpostfix\InfixPostfixApplication.class
-com\infixpostfix\model\ExpresionRequest.class
