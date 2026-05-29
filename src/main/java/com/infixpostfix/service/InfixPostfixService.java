@@ -1,5 +1,7 @@
 package com.infixpostfix.service;
 
+import java.util.LinkedList;
+import java.util.Queue;
 import java.util.Stack;
 
 import org.springframework.stereotype.Service;
@@ -8,36 +10,69 @@ import org.springframework.stereotype.Service;
 public class InfixPostfixService {
 
     public String convertir(String expresion) {
-        StringBuilder resultado = new StringBuilder();
-        Stack<Character> pila = new Stack<>();
+        Queue<Character> salida = new LinkedList<>();
+        Stack<Character> operadores = new Stack<>();
 
         for (int i = 0; i < expresion.length(); i++) {
             char c = expresion.charAt(i);
 
             if (Character.isLetterOrDigit(c)) {
-                resultado.append(c);
+                salida.add(c);
             } else if (c == '(') {
-                pila.push(c);
+                operadores.push(c);
             } else if (c == ')') {
-                while (!pila.isEmpty() && pila.peek() != '(') {
-                    resultado.append(pila.pop());
+                while (!operadores.isEmpty() && operadores.peek() != '(') {
+                    salida.add(operadores.pop());
                 }
-                if (!pila.isEmpty() && pila.peek() == '(') {
-                    pila.pop();
+                if (!operadores.isEmpty() && operadores.peek() == '(') {
+                    operadores.pop();
                 }
             } else if (esOperador(c)) {
-                while (!pila.isEmpty() && precedencia(c) <= precedencia(pila.peek())) {
-                    resultado.append(pila.pop());
+                while (!operadores.isEmpty() && precedencia(c) <= precedencia(operadores.peek())) {
+                    salida.add(operadores.pop());
                 }
-                pila.push(c);
+                operadores.push(c);
             }
         }
 
-        while (!pila.isEmpty()) {
-            resultado.append(pila.pop());
+        while (!operadores.isEmpty()) {
+            salida.add(operadores.pop());
         }
 
+        StringBuilder resultado = new StringBuilder();
+        while (!salida.isEmpty()) {
+            resultado.append(salida.poll());
+        }
         return resultado.toString();
+    }
+
+    public double resolver(String postfix) {
+        Stack<Double> pila = new Stack<>();
+
+        for (int i = 0; i < postfix.length(); i++) {
+            char c = postfix.charAt(i);
+
+            if (Character.isDigit(c)) {
+                pila.push((double) (c - '0'));
+            } else if (esOperador(c)) {
+                double b = pila.pop();
+                double a = pila.pop();
+                pila.push(aplicar(a, b, c));
+            }
+        }
+
+        return pila.pop();
+    }
+
+    private double aplicar(double a, double b, char op) {
+        return switch (op) {
+            case '+' -> a + b;
+            case '-' -> a - b;
+            case '*' -> a * b;
+            case '/' -> a / b;
+            case '^' -> Math.pow(a, b);
+            default -> 0;
+        };
     }
 
     private boolean esOperador(char c) {
